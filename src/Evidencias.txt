@@ -1,0 +1,105 @@
+Ejercicio 1
+
+"C:\Program Files\Java\jdk-25.0.2\bin\java.exe" "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2026.1\lib\idea_rt.jar=56832" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\Users\estef\IdeaProjects\CruzEstefania_64892_ParcialFinal\out\production\CruzEstefania_64892_ParcialFinal ejercicio_1
+ 1. CASO NORMAL
+Lista Original:
+1 - Certificado - baja - pendiente
+2 - Grado - alta - pendiente
+3 - Retiro - media - cancelada
+1 - Certificado - baja - pendiente
+4 - Reingreso - alta - aprobada
+Lista Procesada:
+2 - Grado - alta - pendiente
+4 - Reingreso - alta - aprobada
+1 - Certificado - baja - pendiente
+
+ 2. CASO LÍMITE
+Lista Original:
+10 - Beca - alta - cancelada
+11 - Traslado - baja - cancelada
+12 - Grado - alta - cancelada
+
+Resultado esperado: Nada (la lista está vacía).
+Lista Procesada:
+
+ 3. CASO QUE GENERA ERROR SI EL CÓDIGO ESTÁ MAL DISEÑADO
+Lista Original:
+20 - A - baja - cancelada
+21 - B - baja - cancelada
+22 - C - media - pendiente
+22 - C - media - pendiente
+22 - C - media - pendiente
+23 - D - alta - pendiente
+Lista Procesada:
+23 - D - alta - pendiente
+22 - C - media - pendiente
+
+Process finished with exit code 0
+
+
+----------------------
+
+Ejercicio 2.
+
+"C:\Program Files\Java\jdk-25.0.2\bin\java.exe" "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2026.1\lib\idea_rt.jar=54105" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\Users\estef\IdeaProjects\CruzEstefania_64892_ParcialFinal\out\production\CruzEstefania_64892_ParcialFinal ejercicio_2
+ Caso Normal
+Traza válida
+
+ Caso Límite
+Traza válida
+
+ Caso Error por Mal Diseño (Pila vacía)
+Inválida: no hay pregunta abierta
+
+Process finished with exit code 0
+
+---------------------
+
+Ejercicio 3.
+
+"C:\Program Files\Java\jdk-25.0.2\bin\java.exe" "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2026.1\lib\idea_rt.jar=53793" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\Users\estef\IdeaProjects\CruzEstefania_64892_ParcialFinal\out\production\CruzEstefania_64892_ParcialFinal ejercicio_3
+1. CASO NORMAL
+Proyecto Final
+  Fase de Diseño
+    Actividad 1: Bocetos
+    Actividad 2: Mockups
+  Fase de Desarrollo
+    Backend
+      Actividad 3: Base de Datos
+  Actividad 4: Despliegue
+Total de actividades: 4
+Profundidad del árbol: 4
+¿Existe 'Backend'?: true
+
+ 2. CASO LÍMITE
+Actividad Solitaria
+Total de actividades: 1
+Profundidad del árbol: 1
+¿Existe 'Otra cosa'?: false
+
+ 3. CASO DE ERROR
+Ejecutando contarActividades con un nodo de nombre null
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "String.startsWith(String)" because "nodo.nombre" is null
+	at ejercicio_3.contarActividades(ejercicio_3.java:24)
+	at ejercicio_3.main(ejercicio_3.java:119)
+
+Process finished with exit code 1
+
+-------------------------
+
+Ejercicio 4.
+
+"C:\Program Files\Java\jdk-25.0.2\bin\java.exe" "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2026.1\lib\idea_rt.jar=59307" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\Users\estef\IdeaProjects\CruzEstefania_64892_ParcialFinal\out\production\CruzEstefania_64892_ParcialFinal ejercicio_4
+CASO 1: Caso Normal
+¿Se pudo resolver?: true
+Asignaciones: [E1 -> Sala_A, E2 -> Sala_B]
+
+CASO 2: Caso Límite
+¿Se pudo resolver?: true
+Asignaciones: [E_Limite -> Sala_C]
+
+CASO 3: Error potencial
+¿Se pudo resolver?: true
+Asignaciones: [E_Pequeña -> Sala_Pequeña, E_Grande -> Sala_Grande]
+
+Process finished with exit code 0

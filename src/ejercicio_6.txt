@@ -1,0 +1,87 @@
+1. ¿Qué problema resolvió?
+La solución implementada resuelve el problema de administrar una lista de solicitudes estudiantiles dentro de un sistema académico.
+El programa debía cumplir tres tareas principales:
+1.	Eliminar solicitudes duplicadas según el idSolicitud.
+2.	Eliminar solicitudes canceladas para evitar procesar información innecesaria.
+3.	Reorganizar la lista para que las solicitudes con prioridad alta aparezcan primero.
+
+2. ¿Qué estructura de datos fue central en su solución?
+
+La estructura principal utilizada fue una lista enlazada simple.
+Cada objeto Solicitud funciona como un nodo que contiene:
+•	la información de la solicitud,
+•	y una referencia al siguiente nodo mediante Solicitud siguiente.
+
+3. ¿Por qué eligió esa estructura y no otra?
+
+Elegí una lista enlazada porque el problema requiere muchas operaciones de recorrido, eliminación y reorganización de elementos.
+En una lista enlazada:
+•	eliminar nodos es eficiente porque solo se modifican referencias,
+•	no es necesario mover todos los elementos como ocurriría en un arreglo,
+•	y permite reorganizar prioridades fácilmente.
+Por ejemplo, en el método moverPrioridadAlta(), los nodos se redistribuyen sin crear nuevas solicitudes, únicamente cambiando enlaces entre nodos.
+Si hubiera utilizado un arreglo o ArrayList, eliminar elementos en posiciones intermedias implicaría desplazar datos constantemente, aumentando el costo operacional.
+El HashSet fue elegido porque permite verificar duplicados en tiempo cercano a O(1), haciendo más eficiente la eliminación de IDs repetidos.
+
+4. ¿Cuál es la complejidad temporal y espacial?
+Complejidad temporal
+•	insertar() → O(n)
+Porque debe recorrer la lista hasta encontrar el último nodo.
+•	eliminarDuplicados() → O(n)
+Recorre la lista una sola vez mientras consulta el HashSet.
+•	eliminarCanceladas() → O(n)
+Solo hace un recorrido lineal.
+•	moverPrioridadAlta() → O(n)
+Divide la lista en dos sublistas y luego las une.
+En general, el procesamiento completo de la lista mantiene una complejidad aproximada de:
+O(n)
+
+porque cada operación principal recorre la lista una vez.
+O(n)
+Complejidad espacial
+•	La lista enlazada utiliza memoria proporcional al número de solicitudes.
+•	El HashSet también puede almacenar hasta n IDs.
+Por tanto, la complejidad espacial es:
+
+O(n)
+
+
+5. ¿Qué caso límite fue el más importante?
+El caso límite más importante fue cuando las solicitudes canceladas aparecen al inicio de la lista.
+Ejemplo:
+insertar(new Solicitud(20, 301, "A", "baja", "fecha", "cancelada"));
+insertar(new Solicitud(21, 302, "B", "baja", "fecha", "cancelada"));
+
+En este caso si no se actualiza correctamente la referencia, la lista puede quedar mal o generar errores.
+
+6. ¿Qué cambiaría si el tamaño de entrada creciera diez veces?
+Si el volumen de solicitudes creciera diez veces, realizaría algunos cambios como:
+1.	Agregar un puntero cola para insertar en: O(1) en lugar de O(n).
+2.	Separaría la lógica en varias clases:
+•	gestor de solicitudes,
+•	validaciones,
+•	procesamiento,
+•	pruebas.
+3.
+Si el sistema creciera demasiado, podría utilizar:
+•	listas dobles,
+•	colas de prioridad,
+•	o incluso bases de datos.
+
+7. ¿Qué parte de la solución considera más vulnerable a errores?
+La parte más delicada es la manipulación de referencias entre nodos.
+Especialmente en:
+•	eliminarCanceladas()
+•	eliminarDuplicados()
+•	moverPrioridadAlta()
+Un error pequeño al actualizar siguiente puede:
+•	perder nodos,
+•	generar ciclos infinitos,
+•	o dejar referencias nulas.
+También considero vulnerable el método moverPrioridadAlta(), porque reorganiza completamente la lista y requiere separar correctamente nodos sin perder conexiones.
+Por eso se trabajó con variables auxiliares:
+•	altaInicio,
+•	altaFin,
+•	otrasInicio,
+•	otrasFin.
+Esto hace la lógica más segura y fácil de entender.
